@@ -1,0 +1,757 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem*{maintheorem}{Main Theorem}
+\newtheorem*{lemmaS}{Lemma S}
+\newtheorem*{lemmaR}{Lemma R$_n$}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\chiB}{\chi_B}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\cbar}[1]{\overline{#1}}
+\newcommand{\Hn}{\cH'_n}
+
+\begin{document}
+
+\title[Borel graphs with an $\aleph_0$-chromatic factor]{Borel graphs with an $\aleph_0$-chromatic factor and Hedetniemi gap one}
+\author{AI-generated, directed and checked by Lee}
+\date{December 2026}
+
+\begin{abstract}
+J.~He recently constructed Borel graphs $\cG$ and $\cH$ with
+$\chiB(\cG)=\aleph_0$, $\chiB(\cH)\ge 4$ and $\chiB(\cG\times\cH)=3$, and
+asked for which $3\le m<n\le\aleph_0$ the triple $(\aleph_0,n,m)$ occurs as
+$(\chiB(\cG),\chiB(\cH),\chiB(\cG\times\cH))$. Building on his preprint and
+using its lemmas as stated there, we show that for every finite $n\ge 3$
+there are Borel graphs realising $(\aleph_0,n+1,n)$; for $n=3$ this is He's
+result, and for $n\ge4$ it answers his question for the pairs $(m,n)=(n,n+1)$.
+By a theorem of Hajnal such triples cannot occur for ordinary chromatic
+numbers. The only new ingredient is a short combinatorial lemma which reduces
+Borel $n$-colourings of the Borel graph $K_n^{\N}$ to He's lemma on
+$3$-colourings of $K_3^{\N}$. We also note the triple $(n+1,n+1,n)$, for which
+finite counterexamples of Tardif already show that the Borel product
+inequality fails, and the upper bound $\chiB(\cH)\le 5$ for He's graph.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For graphs $G$ and $H$, the categorical (tensor) product $G\times H$ has vertex
+set $V(G)\times V(H)$, with $(x,y)$ adjacent to $(x',y')$ if and only if
+$x\sim_G x'$ and $y\sim_H y'$. The projections are homomorphisms, so
+$\chi(G\times H)\le\min\{\chi(G),\chi(H)\}$, and Hedetniemi's conjecture
+asserted equality for finite graphs. El-Zahar and Sauer~\cite{EZS} proved
+equality when $\min\{\chi(G),\chi(H)\}\le4$; Shitov~\cite{Shitov} refuted the
+conjecture, and Tardif~\cite{Tardif} showed that for every $n\ge4$ there are
+finite graphs $G,H$ with $\chi(G)>n$, $\chi(H)>n$ and $\chi(G\times H)\le n$,
+where moreover $\chi(G)$ can be taken arbitrarily large (we use the statement
+of~\cite{Tardif} as given in Zhu's survey~\cite[Theorem~3.8]{Zhu}); with
+$n=4$ and~\cite{EZS} this says that the product of two $5$-chromatic graphs can
+be $4$-chromatic. For infinite graphs, Hajnal~\cite{Hajnal}
+showed that $\chi(G\times H)=\chi(H)$ whenever $\chi(H)$ is finite and
+$\chi(G)$ is infinite (and gave counterexamples with infinite chromatic
+numbers).
+
+In the Borel setting one asks the same questions for the Borel chromatic
+number $\chiB$, in the form: if $\chiB(\cG),\chiB(\cH)\ge k$, must
+$\chiB(\cG\times\cH)\ge k$? Kechris, Solecki and
+Todor\v{c}evi\'c~\cite[Corollary~6.11]{KST} proved this implication for
+$k=2^{\aleph_0}$ (for analytic graphs, i.e.\ for uncountable Borel chromatic
+number; we have not seen~\cite{KST} itself, and the item number is as cited in
+\cite[Corollary~4.24]{KM}), and Kechris and
+Marks~\cite[Proposition~4.25]{KM} proved it for $k=3$ (for $k\le2$ it is
+trivial); Carroy, Miller, Schrittesser and
+Vidnyánszky~\cite[Theorem~1.1 and \S6]{CMSV} gave another proof of the case
+$k=3$. Following their Proposition~4.25, Kechris and Marks asked about $k=4$
+\cite[p.~33]{KM}, and also
+whether $\chiB(\cH)<\aleph_0\le\chiB(\cG)$ implies
+$\chiB(\cG\times\cH)=\chiB(\cH)$, the Borel form of Hajnal's theorem
+(\cite[p.~33]{KM}; see also their Problem~4.23); Carroy,
+Miller, Schrittesser and Vidnyánszky~\cite[Problem~6.2]{CMSV} asked whether
+$\chiB(\cG\times\cH)=\min\{\chiB(\cG),\chiB(\cH)\}$ whenever
+$\chiB(\cH)\le4$. Related effective questions were
+studied by Todor\v{c}evi\'c and Vidnyánszky~\cite{TV}. We refer to He's
+introduction for a fuller account.
+
+Since a finite graph is a Borel graph with $\chiB=\chi$, Tardif's examples
+already show that the Borel implication fails for every finite $k\ge5$.
+He~\cite{He} showed that it also fails for $k=4$, where finite graphs cannot
+help by~\cite{EZS}, and that the Borel form of Hajnal's theorem fails:
+
+\begin{theorem}[He {\cite[Main Theorem and Corollary~1.1]{He}}]
+There are Borel graphs $\cG,\cH$ with $\chiB(\cG)=\aleph_0$, $\chiB(\cH)\ge 4$
+and $\chiB(\cG\times\cH)=3$. Each of the triples $(\aleph_0,4,3)$ and $(4,4,3)$
+is of the form $(\chiB(\cG),\chiB(\cH),\chiB(\cG\times\cH))$ for some Borel
+graphs $\cG$ and $\cH$.
+\end{theorem}
+
+He then asked:
+
+\begin{question}[He {\cite[Question~4.2]{He}}]\label{q:He}
+For which cardinals $3\le m<n\le\aleph_0$ are there Borel graphs $\cG$ and $\cH$
+such that $(\chiB(\cG),\chiB(\cH),\chiB(\cG\times\cH))=(\aleph_0,n,m)$?
+\end{question}
+
+This note builds on the recent preprint of He~\cite{He} (December 2026,
+arXiv:\allowbreak 2612.03444) and depends on its results as stated there, specifically on
+Proposition~2.1, Lemma~3.2, Lemma~3.3 and Lemma~4.1 of~\cite{He}, together
+with He's verification, in the proof of his Main Theorem, that his set $A$ and
+maps $k$, $r$ satisfy the hypotheses of Lemma~4.1. Our main result is:
+
+\begin{maintheorem}
+For every finite $n\ge 3$ there are Borel graphs $\cG_1,\cH_1$ with
+\[
+(\chiB(\cG_1),\chiB(\cH_1),\chiB(\cG_1\times\cH_1))=(\aleph_0,n+1,n).
+\]
+\end{maintheorem}
+
+For $n=3$ this is He's Corollary~1.1. For every $n\ge4$ it gives a positive
+answer to Question~\ref{q:He} for the pair $(m,n)=(n,n+1)$, and a
+counterexample to the Borel form of Hajnal's theorem with $\chiB(\cH)=n+1$.
+By Hajnal's theorem no such triple exists for ordinary chromatic numbers, so
+these examples cannot come from finite or abstract counterexamples. The same
+graphs also give the triple $(n+1,n+1,n)$; see Remark~\ref{rem:finite} for
+what of this was already known from finite graphs.
+
+The construction is He's. The first factor is He's $\cG\restriction B$
+unchanged, and the second is $K_{n+1}\times\Hn$, where $\Hn$ is He's graph $\cH$
+with the colour set $3$ replaced by $n$ (Definition~\ref{def:Hn}). The only
+essential use of three colours in~\cite{He} is the lemma~\cite[Lemma~3.3]{He}
+on Borel $3$-colourings of $K_3^{\N}$. We extend it to $n$ colours
+(Lemma~R$_n$) by reduction to He's lemma on the sub-cubes $\{0,i,j\}^{\N}$,
+using a short combinatorial lemma (Lemma~S). He's proofs of Theorem~3.4 and
+Lemma~4.1 then go through with $n$ in place of $3$; we write them out in
+\S\ref{sec:Hn}.
+
+\emph{Conventions.} We use He's notation~\cite{He} throughout, except where
+noted, and $n=\{0,\dots,n-1\}$. A Borel $k$-colouring is a Borel map to a
+$k$-element set sending adjacent vertices to distinct values.
+
+\section{Preliminaries: He's construction}\label{sec:prelim}
+
+\subsection{Complete factors}
+He~\cite[\S1]{He} states the following for $n=4$, attributing the argument to
+Godsil and Royle~\cite[proof of Theorem~6.6.2]{GR}; we include the short proof
+for general $n$.
+
+\begin{lemma}\label{lem:Kn}
+Let $2\le n<\aleph_0$ and let $\cJ$ be a Borel graph. Then
+$\chiB(K_n\times\cJ)=\min\{n,\chiB(\cJ)\}$.
+\end{lemma}
+
+\begin{proof}
+The projections give $\le$. For $\ge$, suppose $c$ is a Borel
+$k$-colouring of $K_n\times\cJ$ with values in $k$, where $k<n$. For each
+vertex $x$ of $\cJ$, the $n$ values $c(i,x)$, $i<n$, lie in $k$, so by the
+pigeonhole principle some colour occurs at least twice among them; let $d(x)$
+be the least such colour. Then $d$ is Borel. Suppose $x\sim_\cJ x'$ and
+$d(x)=d(x')=a$. Then $a=c(i,x)=c(i',x)$ for some $i\ne i'$ and
+$a=c(j,x')=c(j',x')$ for some $j\ne j'$. Among the two-element sets
+$\{i,i'\}$ and $\{j,j'\}$ we can choose $p\in\{i,i'\}$ and $q\in\{j,j'\}$ with
+$p\ne q$. Then $(p,x)\sim(q,x')$ in $K_n\times\cJ$, and both have colour $a$, a
+contradiction. So $d$ is a Borel $k$-colouring of $\cJ$.
+
+So $\chiB(K_n\times\cJ)=k<n$ implies $\chiB(\cJ)\le k$, and with the upper
+bound this gives the claim.
+\end{proof}
+
+\subsection{The first factor}
+Let $S(y)=y\setminus\{\min y\}$ for $y\in[\N]^{\N}$, and let $G_S$ be the
+shift graph on $[\N]^{\N}$, joining $y$ to $S(y)$. He~\cite[\S2]{He} lets $\cG$
+be the disjoint union of copies of $G_S$ on $\N^{\N}\times[\N]^{\N}$:
+$(t,y)\sim_\cG(t',y')$ if and only if $t=t'$ and $y,y'$ are
+$G_S$-adjacent. He's Proposition~2.1 provides a Borel set
+$B\subseteq\N^{\N}\times[\N]^{\N}$ such that (i) every section of $B^c$ is
+nonempty, (ii) $\chiB(\cG\restriction B)=\aleph_0$, and (iii) there is a Borel
+map $\beta$ into $3$ with the property stated in~\cite[Proposition~2.1(iii)]{He}.
+We write $\cJ=\cG\restriction B$, $X=B$ and
+$F=(\N^{\N}\times[\N]^{\N})\setminus B$.
+As in He's proof of his Main Theorem~\cite[\S4]{He}, the first factor of all our
+products is $\cJ=\cG\restriction B$ (not $\cG$). By~\cite[Proposition~2.1(ii)]{He},
+\begin{equation}\label{eq:J}
+\chiB(\cJ)=\aleph_0 .
+\end{equation}
+
+\subsection{\texorpdfstring{Antichains and the space $Z$}{Antichains and the space Z}}
+For $x\in\N^{\N}$ let
+\[
+\cA_x=\{(x\restriction k)^\frown j : k,j\in\N,\ j\ne x(k)\}\subseteq\N^{<\N}.
+\]
+Then $\cA_x$ is an antichain: two distinct members of $\cA_x$ are
+incompatible. The basic clopen sets $[w]$, $w\in\cA_x$, partition
+$\N^{\N}\setminus\{x\}$. For $y\ne x$ we write $w_x(y)$ for the unique
+$w\in\cA_x$ with $y\in[w]$, i.e.\ $w_x(y)=y\restriction(k+1)$ where $k$ is least
+with $y(k)\ne x(k)$. Note that $x\notin[w]$ for every $w\in\cA_x$.
+
+For $f\in F^{\N}$ let $f_0,f_1$ be its coordinate maps, so
+$f(i)=(f_0(i),f_1(i))$. Following~\cite[\S3]{He}, let
+\[
+Z=\{f\in F^{\N} : f_0 \text{ is injective}\}.
+\]
+For $f\in Z$ and $j\in\N$ let $f^{(j)}$ be obtained from $f$ by interchanging
+entries $0$ and $j$. Then $f^{(j)}\in Z$ and $\ran(f^{(j)})=\ran(f)$.
+
+\begin{lemma}[He {\cite[Lemma~3.2]{He}}]\label{lem:He32}
+There is no Borel map $r\colon Z\to\N^{\N}$ such that $r(f)\notin\ran(f_0)$
+for every $f\in Z$ and $r(f)=r(f')$ whenever $f,f'\in Z$ have the same range.
+\end{lemma}
+
+He proves Lemma~\ref{lem:He32} for every Borel $F$ with nonempty sections, in
+particular for our $F$, by~\cite[Proposition~2.1(i)]{He}.
+
+\subsection{Powers of complete graphs and He's rigidity lemma}
+For a set $I$ and $n\ge 2$, $K_n^I$ is the graph on $n^I$ in which $x\sim y$ if
+and only if $x(m)\ne y(m)$ for every $m\in I$. For countable $I$ it is a Borel
+graph on the compact space $n^I$. For $i<n$ let $\cbar{i}\in n^I$ be the
+constant function with value $i$, and for $m\in I$ let $e_{m,i}\in n^I$ take
+the value $i$ at $m$ and $0$ elsewhere. For $I=\N$ this agrees with He's
+$e_{m,i}=0^m{}^\frown i^\frown 0^\omega$. Note $e_{m,0}=\cbar{0}$. The
+constants $\cbar0,\dots,\cbar{n-1}$ form an $n$-clique.
+
+\begin{lemma}[He {\cite[Lemma~3.3]{He}}]\label{lem:He33}
+For every Borel three-colouring $\gamma$ of $K_3^{\N}$ there is a unique
+$m\in\N$ such that $\gamma(e_{m,0})$, $\gamma(e_{m,1})$ and $\gamma(e_{m,2})$
+are pairwise distinct.
+\end{lemma}
+
+He writes this index as $n$; we write $m$, since $n$ is the number of colours
+in this note.
+
+\subsection{He's graph}
+He's graph $\cH$~\cite[Definition~3.1]{He} has vertices $(f,c)\in Z\times
+3^{\N^{<\N}}$ with $c(w)=0$ for every $w\notin\cA_{f_0(0)}$; two vertices
+$(f,c),(f',c')$ are adjacent if and only if $\ran(f)=\ran(f')$ and $c(w)\ne c'(w')$
+for every pair of compatible sequences $w\in\cA_{f_0(0)}$, $w'\in\cA_{f'_0(0)}$.
+He proves that $\cH$ admits no Borel three-colouring~\cite[Theorem~3.4]{He}.
+
+For the product, He~\cite[\S4]{He} considers the graph $\cK$ on $X\times Z$
+given by $(x,f)\sim_\cK(x',f')$ if and only if $x\sim_\cJ x'$ and
+$\ran(f)=\ran(f')$, and proves:
+
+\begin{lemma}[He {\cite[Lemma~4.1]{He}}]\label{lem:He41}
+Let $A\subseteq X\times Z$ be a $\cK$-invariant Borel set. Suppose that
+$\cK\restriction A$ admits a Borel three-colouring $k$ and that there is a Borel
+map $r\colon A^c\to\N^{\N}$ that is constant on each edge of
+$\cK\restriction A^c$ and satisfies $r(x,f)\notin\ran(f_0)$ for every
+$(x,f)\in A^c$. Then $\cJ\times\cH$ admits a Borel three-colouring.
+\end{lemma}
+
+In the proof of the Main Theorem~\cite[\S4]{He}, He takes
+\begin{gather*}
+A=\{((t,y),f)\in B\times Z : t\in\ran(f_0)\},\qquad r((t,y),f)=t,\\
+k((t,y),f)=\beta((t,y),f_1(i))\ \text{ where } f_0(i)=t,
+\end{gather*}
+and verifies, using Proposition~2.1(iii), that $A$, $k$ and $r$ satisfy the
+hypotheses of Lemma~\ref{lem:He41}. We shall use exactly these $A,k,r$, and
+only through those hypotheses.
+
+\section{A separation lemma}\label{sec:S}
+
+The following lemma is purely combinatorial: it concerns arbitrary proper
+colourings and arbitrary index sets.
+
+\begin{lemmaS}
+Let $n\ge 3$, let $I$ be a set with $|I|\ge 2$, and let $\gamma$ be a proper
+$n$-colouring of $K_n^I$ with values in $n$ such that $\gamma(\cbar{k})=k$ for
+every $k<n$. For $1\le i<n$ put
+\[
+N_i=\{m\in I : \gamma(e_{m,i})=i\}.
+\]
+Then there are no $p\ne q$ in $I$ and $r\ne l$ in $\{1,\dots,n-1\}$ with
+$p\in N_r$ and $q\in N_l$.
+\end{lemmaS}
+
+\begin{proof}
+Suppose otherwise, and define $z\in n^I$ by $z(p)=l$ and $z(m)=r$ for all
+$m\ne p$. In particular $z(q)=r$. We check that $z$ has neighbours of all $n$
+colours.
+\begin{itemize}
+\item Let $k<n$ with $k\notin\{l,r\}$. Since $z$ takes only the values $l$ and
+$r$, $z(m)\ne k$ for every $m$, so $z\sim\cbar{k}$, and $\gamma(\cbar{k})=k$.
+This gives the $n-2$ colours outside $\{l,r\}$ (among them $0$, since
+$l,r\ne 0$).
+\item $z\sim e_{q,l}$: at $q$ the values are $r$ and $l$, which differ; at $p$
+they are $l$ and $0$, which differ since $l\ne 0$; at every other $m$ they are
+$r$ and $0$, which differ since $r\ne 0$. As $q\in N_l$, $\gamma(e_{q,l})=l$.
+\item $z\sim e_{p,r}$: at $p$ the values are $l$ and $r$, which differ; at
+every $m\ne p$ they are $r$ and $0$. As $p\in N_r$, $\gamma(e_{p,r})=r$.
+\end{itemize}
+So the neighbours of $z$ carry all $n$ colours, and $\gamma(z)$ cannot be
+chosen. This contradicts properness of $\gamma$.
+\end{proof}
+
+\section{\texorpdfstring{Rigidity of Borel $n$-colourings of $K_n^{\N}$}{Rigidity of Borel n-colourings of powers of Kn}}\label{sec:rigid}
+
+\begin{lemmaR}
+Let $3\le n<\aleph_0$, let $I$ be a countably infinite set, and let $\gamma$ be a
+Borel $n$-colouring of $K_n^I$ with values in $n$ such that $\gamma(\cbar{k})=k$
+for every $k<n$. Then there is a unique $m\in I$ such that
+$\gamma(e_{m,i})=i$ for every $i<n$. Moreover $N_i=\{m\}$ for every
+$1\le i<n$, with $N_i$ as in Lemma~S.
+\end{lemmaR}
+
+\begin{proof}
+Fixing a bijection $I\cong\N$ we may assume $I=\N$. Note that
+$\gamma(e_{m,0})=\gamma(\cbar0)=0$ for every $m$, so the condition on $m$ is
+that $m\in N_i$ for every $1\le i<n$.
+
+\emph{Step 1: $N_i\cap N_j\ne\emptyset$ for all $1\le i<j<n$.} Let
+$T=\{0,i,j\}$. If $x\in T^{\N}$ and $k\in n\setminus T$, then $x(m)\ne k$ for
+every $m$, so $x\sim\cbar{k}$ and $\gamma(x)\ne\gamma(\cbar k)=k$. Hence
+$\gamma(T^{\N})\subseteq T$. Let $\rho\colon 3\to T$ be the bijection
+$0\mapsto 0$, $1\mapsto i$, $2\mapsto j$, and let $\varphi\colon 3^{\N}\to
+T^{\N}$, $\varphi(x)=\rho\circ x$. Then $\varphi$ is a homeomorphism, and since
+$\rho$ is injective, $x\sim y$ in $K_3^{\N}$ if and only if
+$\varphi(x)\sim\varphi(y)$ in $K_n^{\N}$. Hence
+\[
+\gamma'=\rho^{-1}\circ\gamma\circ\varphi
+\]
+is a Borel three-colouring of $K_3^{\N}$. By Lemma~\ref{lem:He33} (He's
+Lemma~3.3) there is $m\in\N$ such that $\gamma'(e_{m,0})$, $\gamma'(e_{m,1})$,
+$\gamma'(e_{m,2})$ are pairwise distinct. Since $\varphi(e_{m,0})=\cbar0$,
+$\varphi(e_{m,1})=e_{m,i}$ and $\varphi(e_{m,2})=e_{m,j}$, the colours
+$\gamma(\cbar 0)=0$, $\gamma(e_{m,i})$ and $\gamma(e_{m,j})$ are pairwise
+distinct elements of $T$. Now $e_{m,i}\sim\cbar j$ (at $m$ the values are $i\ne
+j$, elsewhere $0\ne j$), so $\gamma(e_{m,i})\ne j$; together with
+$\gamma(e_{m,i})\ne 0$ and $\gamma(e_{m,i})\in T$ this gives
+$\gamma(e_{m,i})=i$. Symmetrically $\gamma(e_{m,j})=j$. So $m\in N_i\cap N_j$.
+
+Since $n-1\ge 2$, every $l\in\{1,\dots,n-1\}$ has a partner $j\ne l$ in
+$\{1,\dots,n-1\}$, and Step~1 shows that every $N_l$ is nonempty.
+
+\emph{Step 2: uniqueness.} Fix $1\le i<j<n$ and, by Step~1, some
+$m\in N_i\cap N_j$. Let $1\le l<n$ and suppose $q\in N_l$ with $q\ne m$. Choose
+$r\in\{i,j\}\setminus\{l\}$. Then $m\in N_r$, $q\in N_l$, $m\ne q$ and $r\ne l$,
+contradicting Lemma~S (with $p=m$). Hence $N_l\subseteq\{m\}$, and since $N_l$
+is nonempty, $N_l=\{m\}$ for every $1\le l<n$. This proves existence of $m$, and
+uniqueness follows from $N_1=\{m\}$.
+\end{proof}
+
+\begin{remark}\label{rem:borel}
+For $n\ge3$, every proper $n$-colouring of a finite power $K_n^d$ depends on
+one coordinate~\cite{GL}. Lemma~R$_n$ is only a weak Borel analogue of this
+fact: it locates one coordinate from the values at the points $e_{m,i}$, but
+does not say that $\gamma$ is determined by that coordinate. We do not know
+whether every Borel $n$-colouring of $K_n^{\N}$ (with $n\ge3$) is of the form
+$x\mapsto\pi(x(m))$ for some $m$ and some permutation $\pi$ of $n$. Some
+regularity hypothesis cannot be dropped: if
+$\mathcal{U}$ is a nonprincipal ultrafilter on $\N$, then colouring $x\in n^{\N}$
+by the unique $i$ with $\{m:x(m)=i\}\in\mathcal{U}$ is a proper $n$-colouring of
+$K_n^{\N}$ (adjacent points have disjoint preimages of each colour), with
+$\gamma(\cbar k)=k$, but $\gamma(e_{m,i})=0$ for all $m$ and $i$, so every $N_i$
+is empty. In the proof above the Borel hypothesis enters only through He's
+Lemma~3.3, whose proof uses only the Baire property; so Lemma~R$_n$ holds for
+Baire-measurable colourings as well.
+\end{remark}
+
+\section{\texorpdfstring{The graph $\Hn$}{The graph H'n}}\label{sec:Hn}
+
+\begin{definition}\label{def:Hn}
+Let $3\le n<\aleph_0$. The graph $\Hn$ has vertex set
+\[
+V(\Hn)=\{(f,c)\in Z\times n^{\N^{<\N}} : c(w)=0 \text{ for every }
+w\notin\cA_{f_0(0)}\},
+\]
+and $(f,c)\sim(f',c')$ if and only if $\ran(f)=\ran(f')$ and $c(w)\ne c'(w')$ for
+every pair of compatible sequences $w\in\cA_{f_0(0)}$ and $w'\in\cA_{f'_0(0)}$.
+\end{definition}
+
+This is He's Definition~3.1 with the colour set $3$ replaced by $n$; in
+particular $\cH'_3=\cH$. Exactly as for $\cH$, $\Hn$ is a Borel graph
+without loops.
+
+For $f\in Z$, $w\in\cA_{f_0(0)}$ and $i<n$ we write $\cbar{i}^f$ for the function
+$c$ that equals $i$ on $\cA_{f_0(0)}$ and $0$ elsewhere, and $e^f_{w,i}$ for the
+function that equals $i$ at $w$ and $0$ elsewhere. Then $(f,\cbar i^f)$ and
+$(f,e^f_{w,i})$ are vertices of $\Hn$.
+
+\subsection{The fibres}
+Fix $f\in Z$ and let $x=f_0(0)$. Two compatible members of the antichain $\cA_x$
+are equal, so for vertices $(f,c),(f,c')$ in the fibre over $f$ we have
+$(f,c)\sim(f,c')$ if and only if $c(w)\ne c'(w)$ for every $w\in\cA_x$. Thus
+$c\mapsto(f,c\cup 0)$ (extending $c$ by $0$ off $\cA_x$) is an isomorphism, and
+a homeomorphism onto its image, from $K_n^{\cA_x}$ onto the induced subgraph of
+$\Hn$ on the fibre over $f$. Under it, $\cbar i\in n^{\cA_x}$ goes to
+$(f,\cbar i^f)$ and $e_{w,i}$ to $(f,e^f_{w,i})$. The set $\cA_x$ is countably
+infinite.
+
+\begin{lemma}\label{lem:sigma}
+Let $\gamma$ be a Borel $n$-colouring of $\Hn$ with values in $n$, and put
+$a_i(f)=\gamma(f,\cbar i^f)$. Then for each $f\in Z$ the colours $a_0(f),\dots,
+a_{n-1}(f)$ are distinct, and there is a unique $\sigma(f)\in\cA_{f_0(0)}$ with
+\[
+\gamma(f,e^f_{\sigma(f),i})=a_i(f)\qquad\text{for every } i<n .
+\]
+The map $\sigma\colon Z\to\N^{<\N}$ is Borel.
+\end{lemma}
+
+\begin{proof}
+The vertices $(f,\cbar i^f)$, $i<n$, form a clique, so the $a_i(f)$ are
+distinct. Let $\pi_f$ be the permutation of $n$ with $\pi_f(a_i(f))=i$. By the
+discussion of fibres, $\gamma_f(c)=\pi_f(\gamma(f,c\cup 0))$ is a Borel
+$n$-colouring of $K_n^{\cA_{f_0(0)}}$ with $\gamma_f(\cbar i)=i$. By Lemma~R$_n$
+there is a unique $w\in\cA_{f_0(0)}$ with $\gamma_f(e_{w,i})=i$ for all $i<n$,
+i.e.\ with $\gamma(f,e^f_{w,i})=a_i(f)$ for all $i<n$. Let $\sigma(f)=w$.
+
+For Borelness we follow He~\cite[proof of Theorem~3.4]{He}. For each
+$w\in\N^{<\N}$,
+\[
+\sigma(f)=w\iff w\in\cA_{f_0(0)}\ \text{and}\ \gamma(f,e^f_{w,i})
+=\gamma(f,\cbar i^f)\ \text{for all } i<n .
+\]
+The set $Z_w=\{f\in Z: w\in\cA_{f_0(0)}\}$ is Borel. For fixed $w$ and $i$,
+on $Z_w$ the function $e^f_{w,i}$ (the zero extension of the value $i$ at $w$)
+is the same function for all $f$, so $f\mapsto(f,e^f_{w,i})$ is a Borel map
+from $Z_w$ into $V(\Hn)$; and $f\mapsto\cbar i^f$ is Borel on $Z$. As $\gamma$ is
+Borel, the right-hand side defines a Borel subset of $Z_w$, hence of $Z$. Since $\N^{<\N}$ is
+countable, $\sigma$ is Borel.
+\end{proof}
+
+\subsection{The lower bound}
+
+\begin{theorem}\label{thm:lower}
+For $3\le n<\aleph_0$, $\Hn$ admits no Borel $n$-colouring. Hence
+$\chiB(\Hn)\ge n+1$.
+\end{theorem}
+
+\begin{proof}
+We follow the proof of He's Theorem~3.4, with Lemma~R$_n$ in place of He's
+Lemma~3.3. Suppose $\gamma$ is a Borel $n$-colouring of $\Hn$ with values in
+$n$, and let $a_i$ and $\sigma$ be as in Lemma~\ref{lem:sigma}.
+
+\begin{claim}[cf.\ {\cite[Claim~3.4.2]{He}}]\label{cl:compat}
+If $g,g'\in Z$ and $\ran(g)=\ran(g')$, then $\sigma(g)$ and $\sigma(g')$ are
+compatible.
+\end{claim}
+
+\begin{proof}[Proof of Claim~\ref{cl:compat}]
+Let $c$ equal $0$ at $\sigma(g)$, $1$ on $\cA_{g_0(0)}\setminus\{\sigma(g)\}$,
+and $0$ off $\cA_{g_0(0)}$. Let $c'$ equal $0$ at $\sigma(g')$, $2$ on
+$\cA_{g'_0(0)}\setminus\{\sigma(g')\}$, and $0$ off $\cA_{g'_0(0)}$. (Here we use
+$n\ge 3$.)
+
+First, $(g,c)\sim(g,e^g_{\sigma(g),i})$ for every $1\le i<n$: on the fibre,
+at $\sigma(g)$ the values are $0$ and $i$, and at every other
+$w\in\cA_{g_0(0)}$ they are $1$ and $0$. These neighbours have the colours
+$a_1(g),\dots,a_{n-1}(g)$, so $\gamma(g,c)=a_0(g)$. In the same way
+$\gamma(g',c')=a_0(g')$.
+
+Suppose now that $\sigma(g)$ and $\sigma(g')$ are incompatible. Let
+$w\in\cA_{g_0(0)}$ and $w'\in\cA_{g'_0(0)}$ be compatible. Then $c(w)\in\{0,1\}$
+and $c'(w')\in\{0,2\}$, so $c(w)=c'(w')$ would force $c(w)=c'(w')=0$, that is
+$w=\sigma(g)$ and $w'=\sigma(g')$; but these are incompatible. Hence
+$c(w)\ne c'(w')$, and since $\ran(g)=\ran(g')$ we get $(g,c)\sim(g',c')$, so
+\begin{equation}\label{eq:neq}
+a_0(g)\ne a_0(g').
+\end{equation}
+On the other hand, for every $1\le i<n$ we have $(g,\cbar0^g)\sim(g',\cbar i^{g'})$:
+the ranges agree, and for compatible $w\in\cA_{g_0(0)}$, $w'\in\cA_{g'_0(0)}$
+the values are $0$ and $i\ne 0$. So $a_0(g)=\gamma(g,\cbar0^g)$ differs from
+each of $a_1(g'),\dots,a_{n-1}(g')$. As $\{a_0(g'),\dots,a_{n-1}(g')\}=n$, this
+forces $a_0(g)=a_0(g')$, contradicting~\eqref{eq:neq}.
+\end{proof}
+
+We now finish as in~\cite[Claim~3.4.3]{He}. For $f\in Z$ and $j\in\N$ let
+$w_j(f)=\sigma(f^{(j)})$. Since $f^{(j)}_0(0)=f_0(j)$, we have
+$w_j(f)\in\cA_{f_0(j)}$. All the $f^{(j)}$ have the same range as $f$, so by
+Claim~\ref{cl:compat} the finite sequences $w_j(f)$, $j\in\N$, are pairwise
+compatible, and their union $s(f)$ is a finite or infinite sequence. Let
+$r(f)\in\N^{\N}$ be $s(f)$ if $s(f)$ is infinite and $s(f)^\frown0^\omega$
+otherwise. Then $r$ is Borel, because each $w_j$ is: $r(f)(k)$ is the value
+$w_j(f)(k)$ for any $j$ with $|w_j(f)|>k$, and $0$ if there is none.
+
+Since $r(f)$ extends $w_j(f)\in\cA_{f_0(j)}$, we have $r(f)\in[w_j(f)]$ and so
+$r(f)\ne f_0(j)$, for every $j$. Thus $r(f)\notin\ran(f_0)$.
+
+Let $f,f'\in Z$ with $\ran(f)=\ran(f')$. For every $j$ there is $j'$ with
+$f(j)=f'(j')$, so $f_0(j)=f'_0(j')$. Then $f^{(j)}$ and $f'^{(j')}$ have the same
+range, so by Claim~\ref{cl:compat} the sequences $w_j(f)$ and $w_{j'}(f')$ are
+compatible; both lie in the antichain $\cA_{f_0(j)}$, so they are equal. By
+symmetry $\{w_j(f):j\in\N\}=\{w_{j'}(f'):j'\in\N\}$, hence $r(f)=r(f')$. So $r$
+contradicts Lemma~\ref{lem:He32} (He's Lemma~3.2).
+\end{proof}
+
+\subsection{The product}
+
+\begin{lemma}[cf.\ {\cite[Lemma~4.1]{He}}]\label{lem:upper}
+Let $3\le n<\aleph_0$, let $\cJ$ be a Borel graph on a standard Borel space
+$X$, and define $\cK$ on $X\times Z$ as in \S\ref{sec:prelim}. Let
+$A\subseteq X\times Z$ be a $\cK$-invariant Borel set such that
+$\cK\restriction A$ admits a Borel colouring $k$ with values in $3$, and let
+$r\colon A^c\to\N^{\N}$ be a Borel map that is constant on each edge of
+$\cK\restriction A^c$ and satisfies $r(x,f)\notin\ran(f_0)$ for every
+$(x,f)\in A^c$. Then $\cJ\times\Hn$ admits a Borel $n$-colouring.
+\end{lemma}
+
+We apply Lemma~\ref{lem:upper} to $\cJ=\cG\restriction B$ and to He's $A$, $k$,
+$r$ from \S\ref{sec:prelim}, which satisfy these hypotheses by He's
+verification; note that $k$ takes values in $3\subseteq n$.
+
+\begin{proof}
+For a vertex $(x,(f,c))$ of $\cJ\times\Hn$ put
+\[
+\delta(x,(f,c))=
+\begin{cases}
+k(x,f) & \text{if } (x,f)\in A,\\
+c\bigl(w_{f_0(0)}(r(x,f))\bigr) & \text{if } (x,f)\notin A.
+\end{cases}
+\]
+In the second case $r(x,f)\notin\ran(f_0)$, so $r(x,f)\ne f_0(0)$ and
+$w_{f_0(0)}(r(x,f))\in\cA_{f_0(0)}$ is defined. The values lie in $3\cup n=n$, and
+$\delta$ is Borel since $k$, $r$ and $(x,y)\mapsto w_x(y)$ are.
+
+Let $(x,(f,c))\sim(x',(f',c'))$ in $\cJ\times\Hn$. Then $x\sim_\cJ x'$ and
+$(f,c)\sim(f',c')$; in particular $\ran(f)=\ran(f')$, so $(x,f)\sim_\cK(x',f')$.
+As $A$ is $\cK$-invariant, either both $(x,f),(x',f')$ lie in $A$ or both lie in
+$A^c$. In the first case the colours are $k(x,f)\ne k(x',f')$, because $k$ is a
+colouring of $\cK\restriction A$. In the second case $r$ is constant on the
+$\cK$-edge, so $r(x,f)=r(x',f')=:t$. The sequences
+$w=w_{f_0(0)}(t)\in\cA_{f_0(0)}$ and $w'=w_{f'_0(0)}(t)\in\cA_{f'_0(0)}$ are both
+initial segments of $t$, hence compatible, and the edge rule of $\Hn$ gives
+$c(w)\ne c'(w')$. So $\delta$ is proper.
+\end{proof}
+
+\begin{proposition}\label{prop:prod}
+For $3\le n<\aleph_0$, $\chiB(\cJ\times\Hn)=n$.
+\end{proposition}
+
+\begin{proof}
+The upper bound is Lemma~\ref{lem:upper}. For the lower bound fix $f^*\in Z$
+(which is nonempty: all sections of $F$ are nonempty, so choosing distinct
+$x_i\in\N^{\N}$ and $y_i$ with $(x_i,y_i)\in F$ gives an $f$ with $f_0$
+injective) and let
+$\varphi\colon K_n\to\Hn$, $\varphi(i)=(f^*,\cbar i^{f^*})$. For $i\ne j$ we have
+$\varphi(i)\sim\varphi(j)$: the ranges agree, and compatible members of
+$\cA_{f^*_0(0)}$ are equal and carry the values $i\ne j$. So $\varphi$ is a
+homomorphism, and $(x,i)\mapsto(x,\varphi(i))$ is a Borel homomorphism
+$\cJ\times K_n\to\cJ\times\Hn$. Composing a Borel colouring of $\cJ\times\Hn$
+with it gives a Borel colouring of $\cJ\times K_n$ with no more colours. By
+Lemma~\ref{lem:Kn} and~\eqref{eq:J},
+\[
+\chiB(\cJ\times\Hn)\ge\chiB(K_n\times\cJ)=\min\{n,\aleph_0\}=n. \qedhere
+\]
+\end{proof}
+
+\section{The triples}\label{sec:triples}
+
+\begin{proof}[Proof of the Main Theorem]
+Fix $3\le n<\aleph_0$, and let $\cJ=\cG\restriction B$, $\Hn$, $f^*$ and $\varphi$
+be as above. Put
+\[
+\cH''=K_{n+1}\times\Hn .
+\]
+
+\emph{$\chiB(\cH'')=n+1$.} By Lemma~\ref{lem:Kn} and Theorem~\ref{thm:lower},
+$\chiB(\cH'')=\min\{n+1,\chiB(\Hn)\}=n+1$.
+
+\emph{The triple $(\aleph_0,n+1,n)$.} Let $\cG_1=\cJ$ and $\cH_1=\cH''$. Then
+$\chiB(\cG_1)=\aleph_0$ by~\eqref{eq:J}, and $\chiB(\cH_1)=n+1$.
+Upper bound: $(x,(j,v))\mapsto(x,v)$ is a Borel homomorphism
+$\cJ\times\cH''\to\cJ\times\Hn$, so by Proposition~\ref{prop:prod}
+$\chiB(\cJ\times\cH'')\le n$. Lower bound: the map $\psi\colon K_n\to\cH''$, $\psi(i)=(i,\varphi(i))$, is a
+homomorphism, since for $i\ne j$ we have $i\sim j$ in $K_{n+1}$ and
+$\varphi(i)\sim\varphi(j)$ in $\Hn$. Hence $(x,i)\mapsto(x,\psi(i))$ is a Borel
+homomorphism $\cJ\times K_n\to\cJ\times\cH''$, and by Lemma~\ref{lem:Kn}
+and~\eqref{eq:J}, $\chiB(\cJ\times\cH'')\ge\chiB(K_n\times\cJ)=n$.
+So $(\chiB(\cG_1),\chiB(\cH_1),\chiB(\cG_1\times\cH_1))=(\aleph_0,n+1,n)$.
+\end{proof}
+
+\begin{remark}\label{rem:countable}
+No countable $\cH$ (finite or not) can serve in the Main Theorem, with or
+without definability. If $\chi(\cH)=n+1$, by de Bruijn and Erd\H{o}s~\cite{dBE}
+there is a finite $H_0\subseteq\cH$ with $\chi(H_0)=n+1$. A Borel $n$-colouring
+$c$ of $\cG\times\cH$ gives the Borel map $x\mapsto c(x,\cdot)\restriction H_0$,
+a homomorphism from $\cG$ to the finite exponential graph $K_n^{H_0}$
+of~\cite{EZS}, which is loopless because $H_0$ is not $n$-colourable; so
+$\chiB(\cG)<\aleph_0$. An example needs an uncountable $\cH$ with
+$\chiB(\cH)>\chi(\cH)$, as He's is.
+\end{remark}
+
+\begin{remark}\label{rem:finite}
+The same graphs give the triple $(n+1,n+1,n)$ for every finite $n\ge3$; for
+$n=3$ this is the triple $(4,4,3)$ of He's Corollary~1.1. For $n\ge4$ this
+triple is not new: finite graphs, which are Borel graphs with $\chiB=\chi$,
+already realise $(n+1,n+1,n)$ for every $n\ge4$. Indeed, by Tardif's
+theorem~\cite{Tardif} there are finite $G,H$ with $\chi(G),\chi(H)\ge n+1$ and
+$\chi(G\times H)\le n$; deleting vertices we may assume
+$\chi(G)=\chi(H)=n+1$. Put $G'=G\sqcup K_n$ and $H'=H\sqcup K_n$. Then
+$\chi(G')=\chi(H')=n+1$, and $G'\times H'$ is the disjoint union of
+$G\times H$, $G\times K_n$, $K_n\times H$ and $K_n\times K_n$, each of
+chromatic number at most $n$, the last three exactly $n$ because
+$\chi(K_n\times X)=\min\{n,\chi(X)\}$ (Hedetniemi's conjecture holds when one
+factor is complete; a standard fact whose proof is the finite case of
+Lemma~\ref{lem:Kn}). So $\chi(G'\times H')=n$ exactly; for $n=4$ this is
+Tardif's title result. The exact value $n$ thus adds nothing over Tardif's
+theorem, and we include the Borel proof only because it uses the same graphs
+as the Main Theorem.
+
+\emph{Proof of the triple $(n+1,n+1,n)$.} Let $\cG_2=K_{n+1}\times\cJ$ and
+$\cH_2=\cH''$. By Lemma~\ref{lem:Kn} and~\eqref{eq:J},
+$\chiB(\cG_2)=\min\{n+1,\aleph_0\}=n+1$, and $\chiB(\cH_2)=n+1$.
+Upper bound: $((i,x),(j,v))\mapsto(x,v)$ is a Borel homomorphism
+$\cG_2\times\cH''\to\cJ\times\Hn$, so $\chiB(\cG_2\times\cH_2)\le n$. Lower bound: the map $(x,i)\mapsto((i,x),(i,\varphi(i)))$ is a Borel
+homomorphism $\cJ\times K_n\to\cG_2\times\cH''$. Indeed, if
+$(x,i)\sim(x',i')$ then $x\sim_\cJ x'$ and $i\ne i'$, so $(i,x)\sim(i',x')$ in
+$K_{n+1}\times\cJ$ and $(i,\varphi(i))\sim(i',\varphi(i'))$ in $\cH''$. Hence
+$\chiB(\cG_2\times\cH_2)\ge\chiB(K_n\times\cJ)=n$.
+So $(\chiB(\cG_2),\chiB(\cH_2),\chiB(\cG_2\times\cH_2))=(n+1,n+1,n)$.
+\end{remark}
+
+
+\section{Open problems}\label{sec:open}
+
+Our construction always gives a gap of exactly one, and taking products with
+larger complete graphs cannot help, because $\Hn$ itself has finite Borel
+chromatic number, at most $2n-1$:
+
+\begin{proposition}\label{prop:U}
+For $3\le n<\aleph_0$, $n+1\le\chiB(\Hn)\le 2n-1$. In particular He's graph
+$\cH=\cH'_3$ satisfies $4\le\chiB(\cH)\le5$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is Theorem~\ref{thm:lower}. For the upper bound fix
+$y_0\ne y_1$ in $\N^{\N}$. For a vertex $(f,c)$ let $I(c)$ be the set of
+$t<n$ such that for every $L\in\N$ there is $w\in\cA_{y_0}$ with $|w|>L$ and
+$c(w)=t$. Since $\cA_{y_0}$ has members of every length $\ge 1$, the sets of
+values of $c$ on $\{w\in\cA_{y_0}:|w|>L\}$ are nonempty, decrease with $L$, and
+are subsets of $n$; so they stabilise, and $I(c)$ is their nonempty eventual
+value. The map $c\mapsto I(c)$ is Borel. Write $x=f_0(0)$ and colour
+\[
+\delta(f,c)=
+\begin{cases}
+c\bigl(w_x(y_0)\bigr) & \text{if } x\ne y_0,\\
+n+a & \text{if } x=y_0 \text{ and } a:=c(w_{y_0}(y_1))<n-1,\\
+\min I(c) & \text{if } x=y_0 \text{ and } c(w_{y_0}(y_1))=n-1.
+\end{cases}
+\]
+This is a Borel map into $2n-1$. Let $(f,c)\sim(f',c')$, with $x=f_0(0)$ and
+$x'=f'_0(0)$.
+\begin{itemize}
+\item If $x,x'\ne y_0$: $w_x(y_0)$ and $w_{x'}(y_0)$ are initial segments of $y_0$,
+hence compatible, so $c(w_x(y_0))\ne c'(w_{x'}(y_0))$.
+\item If $x=x'=y_0$: the sequence $w_{y_0}(y_1)$ is compatible with itself, so
+$a=c(w_{y_0}(y_1))\ne a'=c'(w_{y_0}(y_1))$. If both are $<n-1$ the colours $n+a$
+and $n+a'$ differ; otherwise one colour is $<n$ and the other is $\ge n$.
+\item If $x=y_0\ne x'$: if $c(w_{y_0}(y_1))<n-1$ then $\delta(f,c)\ge n>
+\delta(f',c')$. Otherwise $\delta(f,c)=t\in I(c)$, while
+$\delta(f',c')=c'(u')$ where $u'=w_{x'}(y_0)\in\cA_{x'}$ is an initial segment of
+$y_0$, of length $L\ge1$ say. As $t\in I(c)$ there is
+$w=(y_0\restriction k)^\frown j\in\cA_{y_0}$ with $k\ge L$ and $c(w)=t$. Then
+$w$ extends $y_0\restriction L=u'$, so $w$ and $u'$ are compatible, and the edge
+rule gives $t=c(w)\ne c'(u')$.
+\end{itemize}
+The case $x'=y_0\ne x$ is symmetric. So $\delta$ is a Borel $(2n-1)$-colouring.
+\end{proof}
+
+We do not know the answers to the following questions.
+
+\begin{question}
+Is $\chiB(\cH)=4$ or $5$ for He's graph $\cH$? More generally, what is
+$\chiB(\Hn)$?
+\end{question}
+
+If $\chiB(\cH)=5$, then we get $(\aleph_0,5,3)$ and $(5,5,3)$
+immediately, by the arguments of \S\ref{sec:triples} with $K_5\times\cH$.
+
+\begin{question}
+Are there Borel graphs realising $(\aleph_0,n,m)$ with $n\ge m+2$, for example
+$(\aleph_0,5,3)$? Is $(\aleph_0,\aleph_0,m)$ possible for some finite $m$?
+\end{question}
+
+A bound $\chiB(\Hn)\ge n+2$ by the present method would need an analysis of
+Borel $(n+1)$-colourings of $K_n^{\N}$, which are not rigid (already on
+$K_3\times K_3$, colour $(0,0)$ by $3$ and every other $(a,b)$ by $a$). Some
+other invariant, perhaps a canonical finite set of nodes in place of
+$\sigma(f)$, seems to be needed.
+
+
+\begin{thebibliography}{CMSV}
+
+\bibitem[CMSV]{CMSV}
+R.~Carroy, B.~D.~Miller, D.~Schrittesser and Z.~Vidnyánszky,
+\emph{Minimal definable graphs of definable chromatic number at least three},
+arXiv:1906.08373v2 (23 Nov 2019); published in Forum Math. Sigma \textbf{9} (2021), e7. Numbering cited from the arXiv version.
+
+\bibitem[dBE]{dBE}
+N.~G.~de~Bruijn and P.~Erd\H{o}s,
+\emph{A colour problem for infinite graphs and a problem in the theory of
+relations},
+Indag. Math. \textbf{13} (1951), 369--373.
+
+\bibitem[EZS]{EZS}
+M.~El-Zahar and N.~Sauer,
+\emph{The chromatic number of the product of two $4$-chromatic graphs is $4$},
+Combinatorica \textbf{5} (1985), 121--126.
+
+\bibitem[GR]{GR}
+C.~Godsil and G.~Royle,
+\emph{Algebraic graph theory},
+Graduate Texts in Mathematics \textbf{207}, Springer, New York, 2001.
+
+\bibitem[GL]{GL}
+D.~Greenwell and L.~Lovász,
+\emph{Applications of product colouring},
+Acta Math. Acad. Sci. Hungar. \textbf{25} (1974), 335--340.
+
+\bibitem[Ha]{Hajnal}
+A.~Hajnal,
+\emph{The chromatic number of the product of two $\aleph_1$-chromatic graphs
+can be countable},
+Combinatorica \textbf{5} (1985), 137--139.
+
+\bibitem[He]{He}
+J.~He,
+\emph{A four-color counterexample to Hedetniemi's conjecture for Borel graphs},
+preprint, arXiv:2612.03444, December 2026.
+
+\bibitem[KM]{KM}
+A.~S.~Kechris and A.~S.~Marks,
+\emph{Descriptive graph combinatorics},
+preliminary version, October 9, 2020, \url{https://pma.caltech.edu/documents/7952/combinatorics20book.pdf}. Numbering cited from this version.
+
+\bibitem[KST]{KST}
+A.~S.~Kechris, S.~Solecki and S.~Todor\v{c}evi\'c,
+\emph{Borel chromatic numbers},
+Adv. Math. \textbf{141} (1999), 1--44.
+
+\bibitem[Sh]{Shitov}
+Y.~Shitov,
+\emph{Counterexamples to Hedetniemi's conjecture},
+Ann. of Math. (2) \textbf{190} (2019), 663--667.
+
+\bibitem[Ta]{Tardif}
+C.~Tardif,
+\emph{The chromatic number of the product of $5$-chromatic graphs can be $4$},
+Combinatorica \textbf{43} (2023), 1067--1073.
+
+\bibitem[TV]{TV}
+S.~Todor\v{c}evi\'c and Z.~Vidnyánszky,
+\emph{A complexity problem for Borel graphs},
+Invent. Math. \textbf{226} (2021), 225--249; arXiv:1710.05079.
+
+\bibitem[Zh]{Zhu}
+X.~Zhu,
+\emph{A survey on Hedetniemi's conjecture},
+preprint, arXiv:2502.16078, 2025.
+
+\end{thebibliography}
+
+\end{document}
